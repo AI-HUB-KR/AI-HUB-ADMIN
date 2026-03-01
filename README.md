@@ -24,6 +24,21 @@ npm run build
 npm run preview
 ```
 
+## VitePress 문서 사이트
+
+서비스 이용약관 및 QnA 문서는 `vitepress/` 디렉터리에서 관리합니다.
+
+```bash
+# 문서 개발 서버
+npm run docs:dev
+
+# 문서 빌드
+npm run docs:build
+
+# 문서 빌드 결과 미리보기
+npm run docs:preview
+```
+
 ## 테스트 정책
 
 - 현재 `package.json`에 별도 테스트 스크립트(`npm run test`)는 없습니다.
@@ -47,7 +62,7 @@ set +a
 
 - 필수: `KAKAO_CLIENT_ID`, `KAKAO_CLIENT_SECRET`
 - 권장: `JWT_SECRET`, `JWT_EXPIRATION_SECOND`, `JWT_REFRESH_EXPIRATION_SECOND`
-- 프론트 연동: `FRONTEND_ADDRESS`(기본 `http://localhost:3000`), `CORS_ALLOWED_ORIGINS`(기본값에 `http://localhost:3000` 포함)
+- 프론트 연동: `FRONTEND_ADDRESS`(기본 `http://localhost:3000`), `ADMIN_FRONTEND_ADDRESS`(기본값은 `FRONTEND_ADDRESS`), `CORS_ALLOWED_ORIGINS`(기본값에 `http://localhost:3000` 포함)
 - 쿠키 옵션: `COOKIE_DOMAIN`(기본 `localhost`), `COOKIE_SAME_SITE`(기본 `Lax`)
 - 기타: `AI_SERVER_URL`(기본 `http://localhost:3000`)
 
@@ -56,7 +71,7 @@ set +a
 ### 3) 프록시/로그인 동작
 
 - Vite dev server는 `/api`, `/oauth2`, `/login` 요청을 `http://localhost:8080`으로 프록시합니다.
-- 로그인 버튼은 `http://localhost:8080/oauth2/authorization/kakao`로 이동해 OAuth2를 시작합니다.
+- 로그인 버튼은 `http://localhost:8080/oauth2/authorization/kakao?target=admin`으로 이동해 OAuth2를 시작합니다.
 
 ## 쿠키/도메인 운영 가이드
 
