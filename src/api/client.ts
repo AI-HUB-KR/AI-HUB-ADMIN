@@ -1,7 +1,8 @@
 import axios from 'axios';
+import { apiBaseUrl, withApiBaseUrl } from '../config/api';
 
 const apiClient = axios.create({
-  baseURL: '',
+  baseURL: apiBaseUrl,
   withCredentials: true,
   headers: {
     'Content-Type': 'application/json',
@@ -41,7 +42,7 @@ apiClient.interceptors.response.use(
       isRefreshing = true;
 
       try {
-        await axios.post('/api/v1/token/refresh', {}, { withCredentials: true });
+        await axios.post(withApiBaseUrl('/api/v1/token/refresh'), {}, { withCredentials: true });
         processQueue(null);
         return apiClient(originalRequest);
       } catch (refreshError) {

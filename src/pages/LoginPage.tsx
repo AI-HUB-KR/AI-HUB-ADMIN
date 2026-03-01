@@ -1,6 +1,8 @@
+import { withApiBaseUrl } from '../config/api';
+
 export default function LoginPage() {
   const handleKakaoLogin = () => {
-    window.location.href = 'http://localhost:8080/oauth2/authorization/kakao';
+    window.location.href = withApiBaseUrl('/oauth2/authorization/kakao');
   };
 
   return (
