@@ -46,7 +46,9 @@ apiClient.interceptors.response.use(
         return apiClient(originalRequest);
       } catch (refreshError) {
         processQueue(refreshError);
-        window.location.href = '/login';
+        if (!window.location.pathname.startsWith('/login')) {
+          window.location.assign('/login');
+        }
         return Promise.reject(refreshError);
       } finally {
         isRefreshing = false;

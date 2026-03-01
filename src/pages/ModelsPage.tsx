@@ -4,10 +4,12 @@ import type { AIModel, CreateAIModelRequest } from '../types/model.types';
 import Button from '../components/ui/Button';
 import Modal from '../components/ui/Modal';
 import ConfirmDialog from '../components/ui/ConfirmDialog';
+import HoverTooltipText from '../components/ui/HoverTooltipText';
 import { StatusBadge } from '../components/ui/Badge';
 import LoadingSpinner from '../components/ui/LoadingSpinner';
 
 const MODEL_NAME_REGEX = /^[a-z0-9.\-]+$/;
+const COIN_TOOLTIP_TEXT = '이 코인은 달러와 1:1로 패깅된 상태이고, 실제 서비스에서는 10,000을 곱해서 보여주게 됨.';
 
 interface ModelFormState {
   modelName: string;
@@ -176,14 +178,22 @@ export default function ModelsPage() {
                 <tr className="border-b border-gray-100 bg-gray-50/50">
                   <th className="px-5 py-3.5 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">모델</th>
                   <th className="px-5 py-3.5 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">상태</th>
-                  <th className="px-5 py-3.5 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">입력 가격/token</th>
-                  <th className="px-5 py-3.5 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">출력 가격/token</th>
+                  <th className="px-5 py-3.5 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                    입력 가격/
+                    <HoverTooltipText text="코인" tooltip={COIN_TOOLTIP_TEXT} align="right" />
+                    /token
+                  </th>
+                  <th className="px-5 py-3.5 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                    출력 가격/
+                    <HoverTooltipText text="코인" tooltip={COIN_TOOLTIP_TEXT} align="right" />
+                    /token
+                  </th>
                   <th className="px-5 py-3.5 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">액션</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-50">
                 {models.map((m) => (
-                  <tr key={m.modelId} className="hover:bg-gray-50/50 transition-colors group">
+                  <tr key={m.modelId} className="hover:bg-gray-50/50 transition-colors">
                     <td className="px-5 py-4">
                       <div className="flex items-center gap-3">
                         <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-50 to-violet-50 border border-indigo-100 flex items-center justify-center">
@@ -207,7 +217,7 @@ export default function ModelsPage() {
                       <span className="text-sm font-medium text-gray-900">{m.outputPricePerToken.toLocaleString()}</span>
                     </td>
                     <td className="px-5 py-4 text-right">
-                      <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                      <div className="flex items-center justify-end gap-2">
                         <button
                           onClick={() => openEdit(m)}
                           className="text-xs px-3 py-1.5 rounded-lg border border-gray-200 text-gray-600 hover:border-indigo-300 hover:text-indigo-600 hover:bg-indigo-50 transition-colors font-medium"

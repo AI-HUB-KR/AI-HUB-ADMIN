@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
+import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from 'react';
 import { getMe } from '../api/auth.api';
 import { getAdminUsers } from '../api/admin.api';
 import axios from 'axios';
@@ -25,11 +25,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     loading: true,
   });
 
-  const checkAuth = async () => {
+  const checkAuth = useCallback(async () => {
+    if (window.location.pathname.startsWith('/login')) {
+      setAuthState((prev) => ({ ...prev, loading: false }));
+      return;
+    }
+
     setAuthState((prev) => ({ ...prev, loading: true }));
     try {
       const me = await getMe();
-      const username: string = me?.data?.name ?? me?.name ?? '관리자';
+      const username: string = me.username ?? '관리자';
 
       // Check admin by calling admin endpoint
       try {
@@ -45,11 +50,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } catch {
       setAuthState({ isAuthenticated: false, isAdmin: false, username: null, loading: false });
     }
-  };
+  }, []);
 
   useEffect(() => {
-    checkAuth();
-  }, []);
+    void checkAuth();
+  }, [checkAuth]);
 
   return (
     <AuthContext.Provider value={{ ...authState, setAuthState, checkAuth }}>

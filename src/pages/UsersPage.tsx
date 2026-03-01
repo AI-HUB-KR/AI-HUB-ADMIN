@@ -4,7 +4,11 @@ import type { UserListItem, UserRole, CoinType } from '../types/user.types';
 import Button from '../components/ui/Button';
 import Modal from '../components/ui/Modal';
 import { RoleBadge } from '../components/ui/Badge';
+import CoinUnitNotice from '../components/ui/CoinUnitNotice';
+import HoverTooltipText from '../components/ui/HoverTooltipText';
 import LoadingSpinner from '../components/ui/LoadingSpinner';
+
+const COIN_TOOLTIP_TEXT = '이 코인은 달러와 1:1로 패깅된 상태이고, 실제 서비스에서는 10,000을 곱해서 보여주게 됨.';
 
 function Avatar({ name }: { name: string }) {
   const colors = [
@@ -168,8 +172,14 @@ export default function UsersPage() {
                 <tr className="border-b border-gray-100 bg-gray-50/50">
                   <th className="px-5 py-3.5 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">사용자</th>
                   <th className="px-5 py-3.5 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">역할</th>
-                  <th className="px-5 py-3.5 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">유상 코인</th>
-                  <th className="px-5 py-3.5 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">프로모션 코인</th>
+                  <th className="px-5 py-3.5 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                    유상{' '}
+                    <HoverTooltipText text="코인" tooltip={COIN_TOOLTIP_TEXT} align="right" />
+                  </th>
+                  <th className="px-5 py-3.5 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                    프로모션{' '}
+                    <HoverTooltipText text="코인" tooltip={COIN_TOOLTIP_TEXT} align="right" />
+                  </th>
                   <th className="px-5 py-3.5 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">액션</th>
                 </tr>
               </thead>
@@ -180,7 +190,7 @@ export default function UsersPage() {
                   </tr>
                 ) : (
                   filtered.map((u) => (
-                    <tr key={u.userId} className="hover:bg-gray-50/50 transition-colors group">
+                    <tr key={u.userId} className="hover:bg-gray-50/50 transition-colors">
                       <td className="px-5 py-3.5">
                         <div className="flex items-center gap-3">
                           <Avatar name={u.name} />
@@ -202,7 +212,7 @@ export default function UsersPage() {
                         <span className="text-xs text-gray-400 ml-1">코인</span>
                       </td>
                       <td className="px-5 py-3.5 text-right">
-                        <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <div className="flex items-center justify-end gap-2">
                           <button
                             onClick={() => openRoleModal(u)}
                             className="text-xs px-3 py-1.5 rounded-lg border border-gray-200 text-gray-600 hover:border-indigo-300 hover:text-indigo-600 hover:bg-indigo-50 transition-colors font-medium"
@@ -279,6 +289,7 @@ export default function UsersPage() {
               </div>
             </div>
           )}
+          <CoinUnitNotice />
           <div>
             <label className="text-sm font-medium text-gray-700 block mb-2">코인 종류</label>
             <div className="grid grid-cols-2 gap-2">

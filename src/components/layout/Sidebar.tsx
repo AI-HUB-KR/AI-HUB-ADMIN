@@ -59,7 +59,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
       <aside
         className={`
           fixed top-0 left-0 z-40 h-full w-60
-          bg-slate-950 border-r border-white/5
+          bg-slate-900 border-r border-white/10
           transform transition-transform duration-300 ease-in-out
           ${isOpen ? 'translate-x-0' : '-translate-x-full'}
           lg:relative lg:translate-x-0 lg:z-auto
@@ -67,7 +67,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
         `}
       >
         {/* Logo */}
-        <div className="flex items-center gap-3 px-5 py-5 border-b border-white/5">
+        <div className="flex items-center gap-3 px-5 py-5 border-b border-white/10">
           <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/30">
             <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5" />
@@ -75,13 +75,13 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
           </div>
           <div>
             <p className="text-sm font-semibold text-white leading-none">AI-HUB</p>
-            <p className="text-xs text-slate-500 mt-0.5">Admin Panel</p>
+            <p className="text-xs text-slate-300/80 mt-0.5">Admin Panel</p>
           </div>
         </div>
 
         {/* Navigation */}
         <nav className="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto">
-          <p className="px-3 mb-2 text-[10px] font-semibold text-slate-600 uppercase tracking-widest">메뉴</p>
+          <p className="px-3 mb-2 text-[10px] font-semibold text-slate-300/80 uppercase tracking-widest">메뉴</p>
           {navItems.map((item) => (
             <NavLink
               key={item.to}
@@ -92,13 +92,13 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
                 `group flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-150 ${
                   isActive
                     ? 'bg-indigo-500/15 text-indigo-400 border border-indigo-500/20'
-                    : 'text-slate-400 hover:bg-white/5 hover:text-slate-200 border border-transparent'
+                    : 'text-slate-200/90 hover:bg-white/10 hover:text-white border border-transparent'
                 }`
               }
             >
               {({ isActive }) => (
                 <>
-                  <span className={`transition-colors ${isActive ? 'text-indigo-400' : 'text-slate-500 group-hover:text-slate-300'}`}>
+                  <span className={`transition-colors ${isActive ? 'text-indigo-400' : 'text-slate-300 group-hover:text-white'}`}>
                     {item.icon}
                   </span>
                   {item.label}
@@ -112,10 +112,10 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
         </nav>
 
         {/* Bottom info */}
-        <div className="px-5 py-4 border-t border-white/5">
+        <div className="px-5 py-4 border-t border-white/10">
           <div className="flex items-center gap-2">
             <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-            <span className="text-xs text-slate-500">서버 연결됨</span>
+            <span className="text-xs text-slate-300/80">서버 연결됨</span>
           </div>
         </div>
       </aside>
