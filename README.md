@@ -1,73 +1,69 @@
-# React + TypeScript + Vite
+# AI-HUB-ADMIN
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+AI-HUB 관리자 웹 프론트엔드 프로젝트입니다. React + TypeScript + Vite 기반으로 동작합니다.
 
-Currently, two official plugins are available:
+## 로컬 실행
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+- 개발 서버: `http://localhost:3000`
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 빌드/검증
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+# 정적 분석
+npm run lint
+
+# 타입체크 + 프로덕션 빌드
+npm run build
+
+# 빌드 결과 확인
+npm run preview
 ```
+
+## 테스트 정책
+
+- 현재 `package.json`에 별도 테스트 스크립트(`npm run test`)는 없습니다.
+- 기본 검증은 `npm run lint` + `npm run build`를 사용합니다.
+
+## AI-HUB-BE 연동 테스트
+
+관리자 로그인/권한 흐름을 로컬에서 확인하려면 백엔드를 `dev` 프로필로 실행하세요.
+
+### 1) AI-HUB-BE 실행
+
+```bash
+cd ../AI-HUB-BE
+set -a
+source .env
+set +a
+./gradlew bootRun --args='--spring.profiles.active=dev'
+```
+
+### 2) dev 프로필 기준 핵심 환경변수
+
+- 필수: `KAKAO_CLIENT_ID`, `KAKAO_CLIENT_SECRET`
+- 권장: `JWT_SECRET`, `JWT_EXPIRATION_SECOND`, `JWT_REFRESH_EXPIRATION_SECOND`
+- 프론트 연동: `FRONTEND_ADDRESS`(기본 `http://localhost:3000`), `CORS_ALLOWED_ORIGINS`(기본값에 `http://localhost:3000` 포함)
+- 쿠키 옵션: `COOKIE_DOMAIN`(기본 `localhost`), `COOKIE_SAME_SITE`(기본 `Lax`)
+- 기타: `AI_SERVER_URL`(기본 `http://localhost:3000`)
+
+`dev`에서 DB 환경변수를 지정하지 않으면 H2 인메모리 DB가 기본으로 사용됩니다.
+
+### 3) 프록시/로그인 동작
+
+- Vite dev server는 `/api`, `/oauth2`, `/login` 요청을 `http://localhost:8080`으로 프록시합니다.
+- 로그인 버튼은 `http://localhost:8080/oauth2/authorization/kakao`로 이동해 OAuth2를 시작합니다.
+
+## 쿠키/도메인 운영 가이드
+
+이 프로젝트는 `src/api/client.ts`에서 `withCredentials: true`를 사용합니다.
+
+- 권장 구조: `admin.aihub.kr` + `api.aihub.kr` (같은 상위 도메인)
+- 프론트 요청은 `withCredentials: true` 유지
+- 서버는 `Access-Control-Allow-Credentials: true`와 정확한 `Access-Control-Allow-Origin` 설정 필요 (`*` 불가)
+- 쿠키는 일반적으로 `HttpOnly; Secure; SameSite=Lax`, 필요 시 `Domain=.aihub.kr`
+- 완전히 다른 사이트 간 통신은 `SameSite=None; Secure`가 필요하며 브라우저 3rd-party 쿠키 정책 영향을 받을 수 있습니다.
