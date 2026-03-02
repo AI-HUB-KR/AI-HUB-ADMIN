@@ -7,7 +7,7 @@ interface HeaderProps {
 }
 
 export default function Header({ onMenuToggle }: HeaderProps) {
-  const { username, setAuthState } = useAuth();
+  const { username, profileImageUrl, setAuthState } = useAuth();
   const navigate = useNavigate();
 
   const handleLogout = async () => {
@@ -16,7 +16,7 @@ export default function Header({ onMenuToggle }: HeaderProps) {
     } catch {
       // ignore
     } finally {
-      setAuthState({ isAuthenticated: false, isAdmin: false, username: null, loading: false });
+      setAuthState({ isAuthenticated: false, isAdmin: false, username: null, profileImageUrl: null, loading: false });
       navigate('/login');
     }
   };
@@ -57,10 +57,31 @@ export default function Header({ onMenuToggle }: HeaderProps) {
 
         {/* Avatar + name */}
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-400 to-violet-500 flex items-center justify-center shadow-sm">
-            <span className="text-white font-semibold text-sm">
-              {username?.charAt(0)?.toUpperCase() ?? 'A'}
-            </span>
+          <div className="w-8 h-8 rounded-full overflow-hidden shadow-sm shrink-0">
+            {profileImageUrl ? (
+              <img
+                src={profileImageUrl}
+                alt={username ?? 'profile'}
+                className="w-full h-full object-cover"
+                onError={(e) => {
+                  (e.currentTarget as HTMLImageElement).style.display = 'none';
+                  (e.currentTarget.parentElement as HTMLElement).classList.add(
+                    'bg-gradient-to-br', 'from-indigo-400', 'to-violet-500',
+                    'flex', 'items-center', 'justify-center',
+                  );
+                  const span = document.createElement('span');
+                  span.className = 'text-white font-semibold text-sm';
+                  span.textContent = username?.charAt(0)?.toUpperCase() ?? 'A';
+                  e.currentTarget.parentElement?.appendChild(span);
+                }}
+              />
+            ) : (
+              <div className="w-full h-full bg-gradient-to-br from-indigo-400 to-violet-500 flex items-center justify-center">
+                <span className="text-white font-semibold text-sm">
+                  {username?.charAt(0)?.toUpperCase() ?? 'A'}
+                </span>
+              </div>
+            )}
           </div>
           <div className="hidden sm:block">
             <p className="text-sm font-medium text-gray-800 leading-none">{username}</p>

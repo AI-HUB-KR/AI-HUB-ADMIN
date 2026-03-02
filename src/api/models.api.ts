@@ -9,6 +9,7 @@ interface BackendAIModel {
   displayName: string;
   inputPricePer1m: number | string;
   outputPricePer1m: number | string;
+  modelMarkupRate?: number | string;
   isActive: boolean;
   createdAt: string;
 }
@@ -24,6 +25,7 @@ const mapModel = (model: BackendAIModel): AIModel => ({
   displayName: model.displayName,
   inputPricePerToken: toNumber(model.inputPricePer1m),
   outputPricePerToken: toNumber(model.outputPricePer1m),
+  modelMarkupRate: toNumber(model.modelMarkupRate ?? 0),
   isActive: model.isActive,
   createdAt: model.createdAt,
 });
@@ -52,7 +54,7 @@ export const createModel = async (request: CreateAIModelRequest): Promise<AIMode
     displayExplain: '',
     inputPricePer1m: request.inputPricePerToken,
     outputPricePer1m: request.outputPricePerToken,
-    modelMarkupRate: 0,
+    modelMarkupRate: request.modelMarkupRate,
     isActive: request.isActive,
   };
 
@@ -67,7 +69,7 @@ export const updateModel = async (modelId: number, request: UpdateAIModelRequest
     displayExplain: '',
     inputPricePer1m: request.inputPricePerToken,
     outputPricePer1m: request.outputPricePerToken,
-    modelMarkupRate: 0,
+    modelMarkupRate: request.modelMarkupRate,
     isActive: request.isActive,
   };
 

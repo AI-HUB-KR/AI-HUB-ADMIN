@@ -8,7 +8,7 @@ import CoinUnitNotice from '../components/ui/CoinUnitNotice';
 import HoverTooltipText from '../components/ui/HoverTooltipText';
 import LoadingSpinner from '../components/ui/LoadingSpinner';
 
-const COIN_TOOLTIP_TEXT = '이 코인은 달러와 1:1로 패깅된 상태이고, 실제 서비스에서는 10,000을 곱해서 보여주게 됨.';
+const COIN_TOOLTIP_TEXT = '이 코인은 달러와 1:1로 패깅된 상태이고, 실제 서비스에서는 10,000을 곱해서 보여집니다.';
 
 function Avatar({ name }: { name: string }) {
   const colors = [
@@ -174,11 +174,11 @@ export default function UsersPage() {
                   <th className="px-5 py-3.5 text-left text-xs font-semibold text-gray-500 uppercase tracking-wider">역할</th>
                   <th className="px-5 py-3.5 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">
                     유상{' '}
-                    <HoverTooltipText text="코인" tooltip={COIN_TOOLTIP_TEXT} align="right" />
+                    <HoverTooltipText text="코인" tooltip={COIN_TOOLTIP_TEXT} align="left" />
                   </th>
                   <th className="px-5 py-3.5 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">
                     프로모션{' '}
-                    <HoverTooltipText text="코인" tooltip={COIN_TOOLTIP_TEXT} align="right" />
+                    <HoverTooltipText text="코인" tooltip={COIN_TOOLTIP_TEXT} align="left" />
                   </th>
                   <th className="px-5 py-3.5 text-right text-xs font-semibold text-gray-500 uppercase tracking-wider">액션</th>
                 </tr>

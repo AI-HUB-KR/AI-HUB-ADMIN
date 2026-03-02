@@ -3,7 +3,7 @@ interface CoinUnitNoticeProps {
 }
 
 const COIN_NOTICE_TEXT =
-  '이 코인은 달러와 1:1로 패깅된 상태이고, 실제 서비스에서는 10,000을 곱해서 보여주게 됨.';
+  '이 코인은 달러와 1:1로 패깅된 상태이고, 실제 서비스에서는 10,000을 곱해서 보여집니다.';
 
 export default function CoinUnitNotice({ className = '' }: CoinUnitNoticeProps) {
   return (

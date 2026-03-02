@@ -6,6 +6,7 @@ export interface MeResponse {
   userId: number;
   username: string;
   email: string;
+  profileImageUrl?: string | null;
   isActivated: boolean;
   createdAt: string;
 }

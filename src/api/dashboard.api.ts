@@ -8,6 +8,7 @@ interface BackendDashboardUsageStat {
   totalCoinUsage: number | string;
   newSignups: number | string;
   dau: number | string;
+  totalUsers: number | string;
 }
 
 interface BackendDailyModelUsageDetail {
@@ -53,6 +54,7 @@ export const getDashboardUsage = async (startDate: string, endDate: string): Pro
     totalCoinUsed: toNumber(stat.totalCoinUsage),
     newUsers: toNumber(stat.newSignups),
     activeUsers: toNumber(stat.dau),
+    totalUsers: toNumber(stat.totalUsers),
   }));
 };
 

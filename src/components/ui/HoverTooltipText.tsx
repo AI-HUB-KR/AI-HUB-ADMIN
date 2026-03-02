@@ -23,7 +23,7 @@ export default function HoverTooltipText({
         {text}
       </span>
       <span
-        className={`pointer-events-none absolute top-full z-40 mt-2 w-72 rounded-lg bg-slate-900 px-3 py-2 text-[11px] font-medium leading-relaxed text-white shadow-xl opacity-0 transition-opacity duration-150 group-hover:opacity-100 normal-case whitespace-normal ${alignClasses[align]}`}
+        className={`pointer-events-none absolute top-full z-40 mt-2 w-72 rounded-lg bg-slate-900 px-3 py-2 text-[11px] font-medium leading-relaxed text-white shadow-xl opacity-0 transition-opacity duration-150 group-hover:opacity-100 normal-case whitespace-normal text-left ${alignClasses[align]}`}
       >
         {tooltip}
       </span>

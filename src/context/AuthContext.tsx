@@ -7,6 +7,7 @@ interface AuthState {
   isAuthenticated: boolean;
   isAdmin: boolean;
   username: string | null;
+  profileImageUrl: string | null;
   loading: boolean;
 }
 
@@ -22,6 +23,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     isAuthenticated: false,
     isAdmin: false,
     username: null,
+    profileImageUrl: null,
     loading: true,
   });
 
@@ -35,20 +37,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       const me = await getMe();
       const username: string = me.username ?? '관리자';
+      const profileImageUrl = me.profileImageUrl ?? null;
 
       // Check admin by calling admin endpoint
       try {
         await getAdminUsers();
-        setAuthState({ isAuthenticated: true, isAdmin: true, username, loading: false });
+        setAuthState({ isAuthenticated: true, isAdmin: true, username, profileImageUrl, loading: false });
       } catch (adminError) {
         if (axios.isAxiosError(adminError) && adminError.response?.status === 403) {
-          setAuthState({ isAuthenticated: true, isAdmin: false, username, loading: false });
+          setAuthState({ isAuthenticated: true, isAdmin: false, username, profileImageUrl, loading: false });
         } else {
-          setAuthState({ isAuthenticated: true, isAdmin: false, username, loading: false });
+          setAuthState({ isAuthenticated: true, isAdmin: false, username, profileImageUrl, loading: false });
         }
       }
     } catch {
-      setAuthState({ isAuthenticated: false, isAdmin: false, username: null, loading: false });
+      setAuthState({ isAuthenticated: false, isAdmin: false, username: null, profileImageUrl: null, loading: false });
     }
   }, []);
 

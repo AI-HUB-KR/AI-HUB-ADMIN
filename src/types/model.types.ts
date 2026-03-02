@@ -4,6 +4,7 @@ export interface AIModel {
   displayName: string;
   inputPricePerToken: number;
   outputPricePerToken: number;
+  modelMarkupRate: number;
   isActive: boolean;
   createdAt: string;
 }
@@ -13,6 +14,7 @@ export interface CreateAIModelRequest {
   displayName: string;
   inputPricePerToken: number;
   outputPricePerToken: number;
+  modelMarkupRate: number;
   isActive: boolean;
 }
 

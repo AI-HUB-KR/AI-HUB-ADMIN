@@ -3,6 +3,7 @@ export interface DashboardUsageStat {
   totalCoinUsed: number;
   newUsers: number;
   activeUsers: number;
+  totalUsers: number;
 }
 
 export interface DashboardSummary {
